@@ -1039,7 +1039,7 @@ $('#nightBtn').addEventListener('click',()=>setNight(!document.body.classList.co
 addEventListener('pointermove',e=>{document.documentElement.style.setProperty('--mx',e.clientX+'px');document.documentElement.style.setProperty('--my',e.clientY+'px')},{passive:true});
 addEventListener('touchmove',e=>{const t=e.touches[0];if(t){document.documentElement.style.setProperty('--mx',t.clientX+'px');document.documentElement.style.setProperty('--my',t.clientY+'px')}},{passive:true});
 let starsDone=false;function stars(){if(starsDone)return;starsDone=true;const c=$('#stars'),r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;const x=c.getContext('2d');for(let i=0;i<220;i++){x.fillStyle=`rgba(220,235,240,${Math.random()*.7+.1})`;const s=Math.random()<.08?1.6:.9;x.fillRect(Math.random()*c.width,Math.random()*c.height*.8,s,s)}}
-{const pref=store.get('ar_night'),h=new Date().getHours();if(pref==='1'||(pref===null&&(h>=23||h<5)))setNight(true)}
+/* 접속 시 기본은 낮 화면. 소등은 ☾ 버튼으로만 켠다 */
 
 watchRv();
 }
