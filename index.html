@@ -831,7 +831,7 @@ document.addEventListener('pointerdown',()=>{if(SND.on){SND.ac();if(SND.el&&SND.
 
 /* ================= GATE ================= */
 $$('[data-snd]').forEach(b=>{b.setAttribute('aria-pressed',(b.dataset.snd==='1')===SND.on);b.addEventListener('click',()=>{SND.on=b.dataset.snd==='1';$$('[data-snd]').forEach(x=>x.setAttribute('aria-pressed',x===b))})});
-$('#gateGo').addEventListener('click',()=>{SND.set(SND.on);SND.ac();$('#gate').remove();const seen=store.get('ar_seen');runIntro(!!seen)});
+$('#gateGo').addEventListener('click',()=>{SND.set(SND.on);SND.ac();$('#gate').remove();runIntro(false)});
 
 /* ================= INTRO ================= */
 let introSkip=false;
